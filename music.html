@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈可峰-音乐播放器</title>
+    <link rel="icon" type="image/jpeg" href="./img/favicon.ico">
+    <link rel="stylesheet" href="./css/audio.css">
+</head>
+
+<body background="./img/bg0.png">
+    <div class="upper-container">
+        <!-- 唱片 -->
+        <div class="record-container">
+            <div class="record-bg">
+                <div id="record-img" class="rotate-play"></div>
+            </div>
+        </div>
+        <!-- 右边的歌曲名 -->
+        <div class="introduction-container">
+            <div class="text-container">
+                <div class="music-title">音乐1</div>
+                <div class="author-container">
+                    作者：
+                    <span class="author-name">陈可峰</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 下半部分控件 -->
+    <div class="bottom-container">
+        <audio id="audioTag"></audio>
+        <div class="progress">
+            <div class="progress-play">
+            </div>
+        </div>
+        <div class="controls">
+            <div class="timer-container">
+                <span class="played-time">00:00</span>
+                &nbsp;/&nbsp;
+                <span class="audio-time">00:00</span>
+            </div>
+            <div class="center-container">
+                <div class="playMode center-icon "></div>
+                <div class="beforeMusic center-icon"></div>
+                <div class="playPause center-icon icon-play"></div>
+                <div class="nextMusic center-icon"></div>
+                <div class="volume center-icon"></div>
+                <input type="range" id="volume-togger" value="70" min="0" max="100" step="1">
+            </div>
+
+            <div class="right-container">
+                <div id="MV" class="bottom-icon"></div>
+                <div id="speed">1.0x</div>
+                <div id="list" class="bottom-icon"></div>
+                <a href="manage.html" class="manage-link">管理歌曲</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 列表 -->
+    <div class="close-container"></div>
+    <div class="list-container">
+        <div class="musicListTitle">播放队列</div>
+        <hr>
+        <div class="musicLists">
+        </div>
+    </div>
+
+    <!-- MV 播放遮罩层，在当前页面播放视频 -->
+    <div id="mv-overlay" class="mv-overlay" style="display: none;">
+        <div class="mv-container">
+            <button id="mv-back" class="mv-back-btn">返回播放器</button>
+            <video id="mv-player" class="mv-player" controls></video>
+        </div>
+    </div>
+</body>
+
+</html>
+<script src="./js/audio.js"></script>
